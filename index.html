@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Selamat Hari Natal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #0b3d2e, #145a32);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      padding: 15px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      padding: 30px 20px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 20px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      animation: fadeIn 1.5s ease;
+      z-index: 2;
+    }
+
+    .tree {
+      font-size: 4.5rem;
+      animation: swing 3s infinite ease-in-out;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #ffeb3b;
+      text-shadow: 0 0 10px rgba(255,235,59,0.9);
+      margin-bottom: 10px;
+    }
+
+    .receiver {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    #giftBtn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 30px;
+      background: #e53935;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    #giftBtn:active {
+      transform: scale(0.96);
+    }
+
+    .gift-message {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      animation: fadeIn 1s ease;
+    }
+
+    /* BONEKA SALJU */
+    .snowman {
+      font-size: 5rem;
+      margin: 15px 0;
+      animation: snowmanMove 2s infinite alternate ease-in-out;
+    }
+
+    /* SALJU */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: white;
+      user-select: none;
+      animation: fall linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    .footer {
+      margin-top: 15px;
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh); }
+    }
+
+    @keyframes swing {
+      0%,100% { transform: rotate(0deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes snowmanMove {
+      0% { transform: translateX(-15px) rotate(-4deg); }
+      100% { transform: translateX(15px) rotate(4deg); }
+    }
+
+    /* RESPONSIVE EXTRA (HP KECIL) */
+    @media (max-width: 360px) {
+      h1 { font-size: 1.9rem; }
+      .tree { font-size: 4rem; }
+      .snowman { font-size: 4.2rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="tree">🎄</div>
+    <h1>Selamat Hari Natal</h1>
+
+    <div class="receiver">
+      Untuk: <b>Muhammad Muhsin Azzam</b> 🎅
+    </div>
+
+    <button id="giftBtn">🎁 Buka Kado Natal</button>
+
+    <div class="footer">© 2025 - Ucapan Natal</div>
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="natalSong" src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Christmas/We_Wish_You_a_Merry_Christmas/Christmas_-_We_Wish_You_a_Merry_Christmas.mp3"></audio>
+  <audio id="voice" src="https://www.myinstants.com/media/sounds/merry-christmas.mp3"></audio>
+
+  <script>
+    // Salju jatuh
+    for (let i = 0; i < 35; i++) {
+      const snow = document.createElement("div");
+      snow.className = "snowflake";
+      snow.innerHTML = "❄";
+      snow.style.left = Math.random() * 100 + "vw";
+      snow.style.fontSize = Math.random() * 10 + 10 + "px";
+      snow.style.animationDuration = Math.random() * 3 + 2 + "s";
+      document.body.appendChild(snow);
+    }
+
+    // Tombol kado
+    const btn = document.getElementById("giftBtn");
+    const song = document.getElementById("natalSong");
+    const voice = document.getElementById("voice");
+
+    btn.addEventListener("click", () => {
+      song.play();
+      voice.play();
+      btn.remove();
+
+      const msg = document.createElement("div");
+      msg.className = "gift-message";
+      msg.innerHTML = `
+        🎁 <b>Kado Terbuka!</b><br>
+        <div class="snowman">☃️</div>
+        <b>Boneka Salju Natal</b><br>
+        Selamat Hari Natal & Merry Christmas 🤍❄️
+      `;
+      document.querySelector(".container").appendChild(msg);
+    });
+  </script>
+
+</body>
+</html>
